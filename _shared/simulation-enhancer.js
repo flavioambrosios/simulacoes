@@ -82,7 +82,7 @@
 
     const simulationName = config.simulationName || getSimulationName();
     const normalizedSimulationKey = slugify(config.storageKey || simulationName || document.title || 'simulacao');
-    const EXERCISE_STORAGE_KEY = 'simulationEnhancer:' + normalizedSimulationKey + ':exercise-state';
+    const EXERCISE_STORAGE_KEY = config.exerciseStateStorageKey || 'simulationEnhancer:' + normalizedSimulationKey + ':exercise-state';
     const AUDIO_STORAGE_KEY = 'simulationEnhancer:' + normalizedSimulationKey + ':voice';
     const AI_STORAGE_KEY = 'simulationEnhancer:' + normalizedSimulationKey + ':ai-analysis';
     const STUDY_NOTES_MAX_LENGTH = 6000;

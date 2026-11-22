@@ -700,7 +700,11 @@
 </div>
 
 <script>
-    window.SIMULATION_ENHANCER_CONFIG = { simulationName: 'Experiência de Joule (Adaptada N2)', storageKey: 'joule-adaptada-n2' };
+    window.SIMULATION_ENHANCER_CONFIG = {
+        simulationName: 'Experiência de Joule (Adaptada N2)',
+        storageKey: 'joule-adaptada-n2',
+        exerciseStateStorageKey: 'simulationEnhancer:joule-adaptada-n2:exercise-state-v3'
+    };
 
     const g = 9.8;
     const joulePerCal = 4.18;
@@ -1607,7 +1611,10 @@
 
     document.getElementById('theoryBtn').addEventListener('click', openTheoryModal);
     document.getElementById('solvedExercisesBtn').addEventListener('click', openSolvedExercisesModal);
-    document.getElementById('mainExerciseBtn').addEventListener('click', openExercisesModal);
+    document.getElementById('mainExerciseBtn').addEventListener('click', function () {
+        loadExerciseProgress();
+        window.openExercisesModal();
+    });
 
     document.querySelectorAll('.close').forEach(function(el) {
         el.addEventListener('click', function() {
@@ -1654,7 +1661,32 @@
         return shuffle(options);
     }
 
-    const exerciseStorageKey = 'jouleExerciseProgressV2';
+    const exerciseStorageKey = 'jouleExerciseProgressAdaptadaN2V3';
+    const exerciseMigrationKey = 'jouleAdaptadaN2ExerciseMigrationV3';
+    if (!localStorage.getItem(exerciseMigrationKey)) {
+        [
+            ['jouleExerciseProgressV2', exerciseStorageKey],
+            ['simulationEnhancer:joule-adaptada-n2:exercise-state', window.SIMULATION_ENHANCER_CONFIG.exerciseStateStorageKey]
+        ].forEach(function (keys) {
+            const raw = localStorage.getItem(keys[0]);
+            if (!raw || localStorage.getItem(keys[1])) return;
+            let state;
+            try {
+                state = JSON.parse(raw);
+            } catch (error) {
+                console.warn('Não foi possível migrar o progresso anterior de Joule adaptada.', error);
+                return;
+            }
+            if (state && Array.isArray(state.exercises) && state.exercises.length === 5) {
+                localStorage.setItem(keys[1], raw);
+            }
+        });
+        const enhancedProgress = localStorage.getItem(window.SIMULATION_ENHANCER_CONFIG.exerciseStateStorageKey);
+        if (!localStorage.getItem(exerciseStorageKey) && enhancedProgress) {
+            localStorage.setItem(exerciseStorageKey, enhancedProgress);
+        }
+        localStorage.setItem(exerciseMigrationKey, '1');
+    }
     let exercises = [];
     let currentExercise = 0;
     let exerciseResults = [];
@@ -1792,6 +1824,7 @@
             clearExerciseProgress();
             resetExerciseState();
             generateExercises();
+            saveExerciseProgress();
             document.getElementById('exerciseContainer').style.display = 'block';
             document.getElementById('conclusionContainer').style.display = 'none';
             document.getElementById('resultsContainer').style.display = 'none';

@@ -93,7 +93,11 @@ As simulações combinam Canvas/Three.js, exercícios formativos, síntese de vo
 | Transformadores | Indução mútua, relação de espiras | Canvas | [Abrir](Transformadores/) |
 | Tunelamento Quântico | Mecânica quântica, barreira de potencial | Canvas | [Abrir](TunelamentoQuantico/) |
 
-Os exercícios de Refração da Luz podem ser verificados com `node --test .\RefracaoDaLuz\refracao-exercicios.test.js`, usando Node.js 18 ou superior.
+Uma versão expandida, ainda em desenvolvimento, está separada em [RefracaoDaLuz_EmDesenvolvimento](RefracaoDaLuz_EmDesenvolvimento/RefracaoDaLuz.html). Ela mantém seus recursos e o progresso dos exercícios isolados da versão publicada.
+
+A versão expandida apresenta refração em cada face de lentes esféricas, formação de imagem em um espelho elíptico ideal pelo princípio de Fermat e três métodos para estudar a espessura de película de óleo. No método por separação, pode-se medir a distância ao longo da superfície ou perpendicularmente entre os raios refletidos; a incidência normal não permite determinar a espessura. Seus 20 exercícios incluem cinco novas questões; o progresso anterior de 10 ou 15 questões é ampliado preservando respostas e anotações.
+
+Os exercícios e modelos físicos da versão em desenvolvimento podem ser verificados com `node --test .\RefracaoDaLuz_EmDesenvolvimento\refracao-exercicios.test.js .\RefracaoDaLuz_EmDesenvolvimento\optica-modelos.test.js`, usando Node.js 18 ou superior.
 O PhET incorporado nessa atividade possui licença própria [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/), distinta da licença MIT do código do repositório. Consulte também as [condições de uso do PhET](https://phet.colorado.edu/en/licensing).
 
 ---
