@@ -310,37 +310,40 @@ Issues: <https://github.com/flavioambrosios/simulacoes/issues>
 
 ## Licença, DOI e Créditos
 
-Este projeto é distribuído sob licença MIT. Consulte [LICENSE](LICENSE).
+O código deste repositório é distribuído sob licença MIT. Consulte [LICENSE](LICENSE).
 
 Autor: Prof. Flávio Ambrósio Campos  
 Contato: flavio.ambrosio@edu.se.df.gov.br
 
-Registro DOI: [10.5281/zenodo.20737876](https://doi.org/10.5281/zenodo.20737876)
+O registro Zenodo [10.5281/zenodo.20737876](https://doi.org/10.5281/zenodo.20737876) identifica o depósito `flavioambrosios/simulacoes: Simulações de Física`, versão `v1.0.0`, publicada em 17 jun. 2026. Nesse depósito, o Zenodo registra o criador como `flavioambrosios` e a licença como CC BY 4.0. Essa licença descreve o arquivo arquivado no Zenodo; não substitui a licença MIT indicada neste repositório. Verifique a licença aplicável ao material que pretende reutilizar.
 
 Créditos técnicos:
 
-- PhET Interactive Simulations (University of Colorado Boulder), sob CC-BY 4.0 em simulações específicas.
-- Three.js para visualizações 3D.
+- PhET Interactive Simulations (University of Colorado Boulder): cada simulação incorporada tem seus próprios termos e atribuição. Consulte a [página de licenciamento do PhET](https://phet.colorado.edu/en/licensing) e os créditos junto a cada atividade; a licença do repositório não se estende ao conteúdo PhET.
+- Three.js para visualizações 3D; consulte também a licença e os avisos de terceiros da biblioteca.
 - Google Apps Script para coleta e armazenamento pedagógico.
+- Inventário de dependências, imagens e pendências de atribuição: [docs/LICENCAS-E-ATRIBUICOES.md](docs/LICENCAS-E-ATRIBUICOES.md).
 
 ## Citação
 
 ### Formato simples
 
-Ambrósio, F. (2026). Simulações Interativas de Física para o Ensino Médio. Zenodo. https://doi.org/10.5281/zenodo.20737876
+Campos, F. A. (2026). *flavioambrosios/simulacoes: Simulações de Física* (v1.0.0). Zenodo. https://doi.org/10.5281/zenodo.20737876
 
 ### ABNT (sugestão)
 
-AMBRÓSIO, Flávio. Simulações interativas de Física para o Ensino Médio. Zenodo, 2026. Disponível em: https://doi.org/10.5281/zenodo.20737876. Acesso em: 29 jun. 2026.
+CAMPOS, Flávio Ambrósio. *flavioambrosios/simulacoes: Simulações de Física*. v1.0.0. Zenodo, 17 jun. 2026. Disponível em: https://doi.org/10.5281/zenodo.20737876. Acesso em: 23 nov. 2026.
 
 ### BibTeX
 
 ```bibtex
 @misc{ambrosio2026simulacoes,
-    author       = {Ambrósio, Flávio},
-    title        = {Simulações Interativas de Física para o Ensino Médio},
+    author       = {Campos, Flávio Ambrósio},
+    title        = {{flavioambrosios/simulacoes: Simulações de Física}},
     year         = {2026},
+    version      = {v1.0.0},
     publisher    = {Zenodo},
+    license      = {CC BY 4.0},
     doi          = {10.5281/zenodo.20737876},
     url          = {https://doi.org/10.5281/zenodo.20737876}
 }

@@ -967,8 +967,8 @@ window.ENEM_QUESTION_BANK = [
     explicacao: 'Com o cilindro metálico oco entre as placas, o campo elétrico não penetra no interior do condutor em equilíbrio electrostático. As linhas saem da placa positiva, se curvam ao redor do cilindro, entram perpendicularmente na superfície do condutor, anulam-se no interior e saem do lado direito do cilindro para entrar na placa negativa. Isso produz o campo mostrado na alternativa E.',
     dificuldade: 'media',
     tags: ['campo elétrico', 'linhas de campo', 'eletrostática', 'enem'],
-    fonte: 'ENEM 2024 (tema de campo elétrico)',
-    origem: 'oficial',
+    fonte: 'ENEM 2024 (referência temática de campo elétrico)',
+    origem: 'modelo',
     requerFigura: true,
     figurasOriginais: ['2024_100.png', '2024_100_figura_1.png', '2024_100_alternativa_a.png', '2024_100_alternativa_b.png', '2024_100_alternativa_c.png', '2024_100_alternativa_d.png', '2024_100_alternativa_e.png'],
     publicado: true
@@ -1042,7 +1042,8 @@ window.ENEM_QUESTION_BANK = [
     explicacao: 'Cargas do mesmo sinal se repelem. A magnitude pode mudar com a distância e com os módulos, mas o tipo de interação é repulsivo.',
     dificuldade: 'facil',
     tags: ['sinal', 'repulsão', 'cargas', 'eletrostática'],
-    fonte: 'ENEM 2019 (tema de carga elétrica)',
+    fonte: 'ENEM 2019 (referência temática de carga elétrica)',
+    origem: 'modelo',
     publicado: true
   },
   {

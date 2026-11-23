@@ -3537,6 +3537,23 @@
             <div>${alternativesHtml}</div>
         `;
 
+        const attribution = document.createElement('p');
+        attribution.style.cssText = 'margin:0 0 12px; font-size:.85rem; color:#ddd;';
+        if (question.origem === 'oficial') {
+            attribution.append(document.createTextNode(`Fonte: ${question.fonte || 'Prova oficial do ENEM/INEP'}. `));
+            const sourceLink = document.createElement('a');
+            sourceLink.href = 'https://www.gov.br/inep/pt-br/areas-de-atuacao/avaliacao-e-exames-educacionais/enem/provas-e-gabaritos';
+            sourceLink.target = '_blank';
+            sourceLink.rel = 'noopener noreferrer';
+            sourceLink.textContent = 'Cadernos e gabaritos oficiais do INEP';
+            attribution.append(sourceLink);
+        } else {
+            attribution.textContent = question.fonte && question.fonte !== 'ENEM-style'
+                ? `Exercício autoral. Referência temática: ${question.fonte}. Não é questão oficial do ENEM.`
+                : 'Exercício autoral de prática; não é questão oficial do ENEM.';
+        }
+        content.insertBefore(attribution, content.children[1]);
+
         modal.appendChild(content);
         document.body.appendChild(modal);
 
