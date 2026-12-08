@@ -463,6 +463,10 @@ function resolveScoreColumn(sheet, payload) {
   const requestedColumn = getRequestedColumnFromPayload(sheet, payload);
   const scoreHeader = buildScoreHeader(payload);
 
+  if (String(payload.columnPlacement || '').trim().toLowerCase() === 'append') {
+    return findOrCreateColumn(sheet, scoreHeader);
+  }
+
   if (!requestedColumn) {
     return findOrCreateColumn(sheet, scoreHeader);
   }
@@ -522,6 +526,10 @@ function normalizeTermKey(value) {
 function buildScoreHeader(payload) {
   const explicitHeader = String(payload.scoreHeader || '').trim();
   const normalizedExplicitHeader = normalizeText(explicitHeader);
+
+  if (String(payload.columnPlacement || '').trim().toLowerCase() === 'append' && explicitHeader) {
+    return explicitHeader;
+  }
 
   if (payload.simulacao) {
     return String(payload.simulacao).trim();

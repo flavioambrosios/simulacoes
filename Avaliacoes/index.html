@@ -1,0 +1,724 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Avaliações Finais de Física</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Fraunces:wght@600;700&family=Manrope:wght@400;500;700;800&display=swap');
+
+        :root {
+            --bg-1: #f4efe3;
+            --bg-2: #d6e8da;
+            --ink: #1d2d2a;
+            --muted: #566a66;
+            --panel: rgba(255, 251, 242, 0.9);
+            --panel-strong: #fff9ef;
+            --accent: #0c7a65;
+            --accent-2: #d06a2f;
+            --accent-3: #7f1d1d;
+            --line: rgba(29, 45, 42, 0.12);
+            --shadow: 0 18px 50px rgba(44, 58, 53, 0.14);
+            --success: #0b7a4b;
+            --warning: #a6541e;
+            --danger: #8c1d18;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        [hidden] {
+            display: none !important;
+        }
+
+        #intro-form .enhancer-student-auth-status {
+            color: #566a66 !important;
+        }
+
+        #intro-form #unlockStudentModeBtn,
+        #intro-form #confirmStudentAccessBtn {
+            background: #075d4e;
+            color: #fff;
+            border: 2px solid #06483d;
+            box-shadow: 0 3px 8px rgba(6, 72, 61, 0.25);
+        }
+
+        #intro-form #unlockStudentModeBtn:focus-visible,
+        #intro-form #confirmStudentAccessBtn:focus-visible {
+            outline: 3px solid #d06a2f;
+            outline-offset: 3px;
+        }
+
+        body .enhancer-audio-controls,
+        body .enhancer-save-indicator {
+            display: none !important;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            color: var(--ink);
+            background:
+                radial-gradient(circle at top left, rgba(208, 106, 47, 0.18), transparent 24%),
+                radial-gradient(circle at right 20%, rgba(12, 122, 101, 0.2), transparent 30%),
+                linear-gradient(135deg, var(--bg-1), var(--bg-2));
+            font-family: 'Manrope', sans-serif;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            background-image: linear-gradient(rgba(29, 45, 42, 0.03) 1px, transparent 1px), linear-gradient(90deg, rgba(29, 45, 42, 0.03) 1px, transparent 1px);
+            background-size: 28px 28px;
+            mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.4), transparent 85%);
+        }
+
+        .shell {
+            width: min(1180px, calc(100% - 32px));
+            margin: 0 auto;
+            padding: 28px 0 56px;
+        }
+
+        .hero {
+            display: grid;
+            gap: 18px;
+            margin-bottom: 22px;
+            padding: 26px;
+            border: 1px solid rgba(255, 255, 255, 0.55);
+            border-radius: 28px;
+            background: linear-gradient(145deg, rgba(255, 249, 239, 0.95), rgba(255, 255, 255, 0.74));
+            box-shadow: var(--shadow);
+            animation: rise 0.7s ease;
+        }
+
+        .hero h1 {
+            margin: 0;
+            font-family: 'Fraunces', serif;
+            font-size: clamp(2.1rem, 5vw, 3.6rem);
+            line-height: 1.02;
+            letter-spacing: -0.03em;
+        }
+
+        .hero p {
+            margin: 0;
+            color: var(--muted);
+            font-size: 1rem;
+            max-width: 760px;
+        }
+
+        .hero-school {
+            margin: -4px 0 2px;
+            color: var(--ink);
+            font-size: 1rem;
+            font-weight: 800;
+            line-height: 1.45;
+        }
+
+        .hero-strip {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .chip {
+            padding: 10px 14px;
+            border-radius: 999px;
+            background: rgba(12, 122, 101, 0.09);
+            border: 1px solid rgba(12, 122, 101, 0.15);
+            color: var(--accent);
+            font-size: 0.9rem;
+            font-weight: 800;
+        }
+
+        .screen {
+            display: none;
+        }
+
+        .screen.active {
+            display: block;
+            animation: rise 0.45s ease;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: 1.1fr 0.9fr;
+            gap: 22px;
+        }
+
+        .panel {
+            padding: 24px;
+            border-radius: 28px;
+            background: var(--panel);
+            border: 1px solid rgba(255, 255, 255, 0.7);
+            box-shadow: var(--shadow);
+            backdrop-filter: blur(10px);
+        }
+
+        .panel h2,
+        .panel h3 {
+            margin-top: 0;
+            font-family: 'Fraunces', serif;
+            letter-spacing: -0.02em;
+        }
+
+        .lead {
+            color: var(--muted);
+            line-height: 1.65;
+        }
+
+        .instructions {
+            display: grid;
+            gap: 10px;
+            padding: 18px;
+            border-radius: 22px;
+            background: linear-gradient(180deg, rgba(12, 122, 101, 0.08), rgba(255, 255, 255, 0.7));
+            border: 1px solid rgba(12, 122, 101, 0.12);
+        }
+
+        .instructions p,
+        .instructions li {
+            color: var(--muted);
+        }
+
+        .instructions ul {
+            margin: 0;
+            padding-left: 20px;
+        }
+
+        form {
+            display: grid;
+            gap: 14px;
+        }
+
+        .field-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 14px;
+        }
+
+        .field {
+            display: grid;
+            gap: 7px;
+        }
+
+        .field.full {
+            grid-column: 1 / -1;
+        }
+
+        label {
+            font-size: 0.93rem;
+            font-weight: 800;
+            letter-spacing: 0.01em;
+        }
+
+        input,
+        select,
+        textarea,
+        button {
+            font: inherit;
+        }
+
+        input,
+        select,
+        textarea {
+            width: 100%;
+            padding: 13px 14px;
+            border: 1px solid var(--line);
+            border-radius: 16px;
+            background: rgba(255, 255, 255, 0.95);
+            color: var(--ink);
+            transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        input:focus,
+        select:focus,
+        textarea:focus {
+            outline: none;
+            border-color: rgba(12, 122, 101, 0.6);
+            box-shadow: 0 0 0 4px rgba(12, 122, 101, 0.11);
+            transform: translateY(-1px);
+        }
+
+        .actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 6px;
+        }
+
+        button {
+            border: none;
+            border-radius: 999px;
+            padding: 13px 20px;
+            font-weight: 800;
+            cursor: pointer;
+            transition: transform 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 16px 26px rgba(29, 45, 42, 0.14);
+        }
+
+        .primary {
+            background: linear-gradient(135deg, var(--accent), #0a5f4f);
+            color: #f8fff8;
+        }
+
+        .secondary {
+            background: rgba(255, 255, 255, 0.88);
+            color: var(--ink);
+            border: 1px solid rgba(29, 45, 42, 0.08);
+        }
+
+        .status {
+            padding: 12px 14px;
+            border-radius: 16px;
+            font-size: 0.95rem;
+            font-weight: 700;
+            display: none;
+        }
+
+        .status.show {
+            display: block;
+        }
+
+        .status.info {
+            background: rgba(12, 122, 101, 0.08);
+            color: var(--accent);
+        }
+
+        .status.warning {
+            background: rgba(208, 106, 47, 0.11);
+            color: var(--warning);
+        }
+
+        .status.error {
+            background: rgba(140, 29, 24, 0.11);
+            color: var(--danger);
+        }
+
+        .status.success {
+            background: rgba(11, 122, 75, 0.1);
+            color: var(--success);
+        }
+
+        .exam-topbar {
+            position: sticky;
+            top: 10px;
+            z-index: 20;
+            display: grid;
+            gap: 14px;
+            margin-bottom: 18px;
+            padding: 18px 20px;
+            border-radius: 24px;
+            background: rgba(255, 251, 242, 0.92);
+            border: 1px solid rgba(255, 255, 255, 0.75);
+            box-shadow: var(--shadow);
+            backdrop-filter: blur(12px);
+        }
+
+        .summary-line {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .summary-pill {
+            padding: 9px 13px;
+            border-radius: 999px;
+            background: rgba(29, 45, 42, 0.06);
+            color: var(--ink);
+            font-size: 0.9rem;
+            font-weight: 700;
+        }
+
+        .summary-pill.name-pill {
+            background: rgba(12, 122, 101, 0.1);
+            color: var(--accent);
+        }
+
+        .progress-summary {
+            display: flex;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 8px;
+            align-items: center;
+        }
+
+        .progress-title {
+            font-weight: 800;
+        }
+
+        .exam-rule-pill {
+            align-self: flex-start;
+        }
+
+        .progress-track {
+            height: 14px;
+            border-radius: 999px;
+            overflow: hidden;
+            background: rgba(29, 45, 42, 0.08);
+        }
+
+        .progress-fill {
+            width: 0;
+            height: 100%;
+            border-radius: 999px;
+            background: linear-gradient(90deg, var(--accent-2), var(--accent));
+            transition: width 0.25s ease;
+        }
+
+        .question-list {
+            display: grid;
+            gap: 16px;
+        }
+
+        .pair-card {
+            padding: 18px;
+            border-radius: 24px;
+            background: var(--panel-strong);
+            border: 1px solid rgba(29, 45, 42, 0.08);
+            box-shadow: 0 16px 30px rgba(29, 45, 42, 0.08);
+        }
+
+        .pair-card.pending {
+            border-color: rgba(208, 106, 47, 0.45);
+            box-shadow: 0 16px 30px rgba(208, 106, 47, 0.11);
+        }
+
+        .pair-head {
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+            align-items: center;
+            margin-bottom: 14px;
+        }
+
+        .pair-title {
+            font-family: 'Fraunces', serif;
+            font-size: 1.15rem;
+        }
+
+        .pair-tag {
+            padding: 8px 12px;
+            border-radius: 999px;
+            background: rgba(12, 122, 101, 0.08);
+            color: var(--accent);
+            font-size: 0.78rem;
+            font-weight: 800;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+        }
+
+        .question-card {
+            display: grid;
+            gap: 12px;
+            padding: 16px;
+            border-radius: 18px;
+            border: 1px solid rgba(29, 45, 42, 0.07);
+            background: rgba(255, 255, 255, 0.85);
+        }
+
+        .question-card.pending {
+            border: 2px solid #a6541e;
+            background: #fff9f0;
+        }
+
+        .question-card.answered {
+            border: 2px solid #0b7a4b;
+            background: #f0fff7;
+        }
+
+        .question-state {
+            font-size: 0.85rem;
+            font-weight: 800;
+        }
+
+        .pending .question-state {
+            color: #873e10;
+        }
+
+        .answered .question-state {
+            color: #075b37;
+        }
+
+        .question-number {
+            font-size: 0.78rem;
+            font-weight: 800;
+            color: var(--accent-2);
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+        }
+
+        .question-card p {
+            margin: 0;
+            line-height: 1.55;
+        }
+
+        .options {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .option {
+            position: relative;
+            flex: 1 1 170px;
+        }
+
+        .option input {
+            position: absolute;
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .option span {
+            display: block;
+            padding: 12px 14px;
+            border-radius: 16px;
+            border: 1px solid rgba(29, 45, 42, 0.12);
+            background: #ffffff;
+            text-align: center;
+            font-weight: 800;
+            transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+        }
+
+        .option input:checked + span {
+            background: #075d4e;
+            color: #fff;
+            border-color: #06483d;
+            transform: translateY(-1px);
+        }
+
+        .option input:focus-visible + span {
+            outline: 3px solid #d06a2f;
+            outline-offset: 3px;
+        }
+
+        .result-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 14px;
+            margin: 18px 0;
+        }
+
+        .metric {
+            padding: 18px;
+            border-radius: 22px;
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.85), rgba(12, 122, 101, 0.06));
+            border: 1px solid rgba(29, 45, 42, 0.08);
+        }
+
+        .metric strong {
+            display: block;
+            margin-bottom: 8px;
+            color: var(--muted);
+            font-size: 0.88rem;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+        }
+
+        .metric span {
+            font-family: 'Fraunces', serif;
+            font-size: clamp(1.6rem, 4vw, 2.5rem);
+        }
+
+        .note {
+            color: var(--muted);
+            line-height: 1.6;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        @keyframes rise {
+            from {
+                opacity: 0;
+                transform: translateY(18px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @media (max-width: 900px) {
+            .grid,
+            .result-grid,
+            .field-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .shell {
+                width: min(100% - 18px, 1180px);
+            }
+
+            .hero,
+            .panel {
+                padding: 20px;
+            }
+
+            .pair-head {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .exam-topbar {
+                top: 6px;
+                gap: 10px;
+                margin-bottom: 14px;
+                padding: 12px 14px;
+                border-radius: 18px;
+            }
+
+            .summary-line {
+                gap: 8px;
+            }
+
+            .summary-pill {
+                width: 100%;
+                padding: 8px 12px;
+                font-size: 0.88rem;
+            }
+
+            .summary-pill.detail-pill,
+            .exam-rule-pill,
+            .progress-title {
+                display: none;
+            }
+
+            .progress-summary {
+                margin-bottom: 6px;
+            }
+
+            #progress-label {
+                width: 100%;
+                font-size: 0.84rem;
+                text-align: left;
+            }
+
+            .progress-track {
+                height: 12px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="shell">
+        <header class="hero">
+            <div class="hero-strip">
+                <span class="chip">Avaliação Final</span>
+                <span class="chip">Física</span>
+            </div>
+            <p class="hero-school">CEAN - Centro de Ensino Médio Asa Norte<br>Prof. Flávio Ambrósio</p>
+            <h1 id="evaluation-title">Avaliação final de Física</h1>
+            <p>As questões retomam as simulações estudadas em cada série. São 100 afirmações qualitativas, organizadas em 50 pares contraditórios: o par só pontua quando as duas respostas estão corretas.</p>
+        </header>
+
+        <section class="screen active" id="intro-screen">
+            <div class="grid">
+                <article class="panel">
+                    <h2>Antes de começar</h2>
+                    <p class="lead">O estudante primeiro preenche seus dados, lê as instruções e só então avança para a prova. A lista de nomes segue a base usada nas simulações.</p>
+
+                    <div class="instructions">
+                        <h3>Instruções</h3>
+                        <ul>
+                            <li>Leia cada afirmação com atenção e marque certo ou errado.</li>
+                            <li>As questões são apresentadas em pares. Um item contradiz o outro.</li>
+                            <li>O par só vale ponto quando as duas respostas do par estão corretas.</li>
+                            <li>Ao final, a nota é calculada em escala de 0 a 10.</li>
+                            <li>A nota será enviada à coluna com o nome desta avaliação.</li>
+                        </ul>
+                    </div>
+                </article>
+
+                <article class="panel">
+                    <h2>Identificação do estudante</h2>
+                    <div id="grade-choice">
+                        <p>Escolha a avaliação correspondente à sua série:</p>
+                        <div class="actions">
+                            <a href="?serie=2o%20ano">Avaliação Final do 2º ano</a>
+                            <a href="?serie=3o%20ano">Avaliação Final do 3º ano</a>
+                        </div>
+                    </div>
+                    <form id="intro-form" hidden>
+                        <div id="resultsContainer"><div class="email-form"></div></div>
+                        <div id="intro-status" class="status"></div>
+
+                        <div class="actions">
+                            <button type="submit" class="primary">Avançar para a prova</button>
+                        </div>
+                    </form>
+                </article>
+            </div>
+        </section>
+
+        <section class="screen" id="exam-screen">
+            <div class="exam-topbar">
+                <div class="summary-line" id="student-summary"></div>
+                <div>
+                    <div class="progress-summary">
+                        <strong class="progress-title">Progresso</strong>
+                        <span id="progress-label" aria-live="polite">0 de 100 respondidas</span>
+                    </div>
+                    <div class="progress-track">
+                        <div class="progress-fill" id="progress-fill"></div>
+                    </div>
+                </div>
+                <div class="summary-pill exam-rule-pill">Regra da nota: 0,2 ponto no par somente se as 2 respostas estiverem corretas.</div>
+                <button type="button" class="secondary" id="find-pending">Ir para a primeira questão pendente</button>
+            </div>
+
+            <div id="exam-status" class="status"></div>
+            <form id="exam-form" novalidate>
+                <div class="question-list" id="question-list"></div>
+                <div class="actions" style="margin-top: 20px;">
+                    <button type="button" class="secondary" id="back-button">Voltar aos dados</button>
+                    <button type="submit" class="primary">Finalizar e calcular nota</button>
+                </div>
+            </form>
+        </section>
+
+        <section class="screen" id="result-screen">
+            <article class="panel">
+                <h2>Resultado</h2>
+                <p class="lead" id="result-student"></p>
+                <div class="result-grid">
+                    <div class="metric">
+                        <strong>Nota Final</strong>
+                        <span id="result-score">0,0</span>
+                    </div>
+                    <div class="metric">
+                        <strong>Pares Corretos</strong>
+                        <span id="result-pairs">0/50</span>
+                    </div>
+                    <div class="metric">
+                        <strong>Acertos Individuais</strong>
+                        <span id="result-individual">0/100</span>
+                    </div>
+                </div>
+
+                <p class="note">A nota considera os 50 pares contraditórios.</p>
+                <div id="result-status" class="status"></div>
+
+                <div class="actions">
+                    <button type="button" class="secondary" id="retry-send" hidden>Tentar enviar novamente</button>
+                    <button type="button" class="secondary" id="restart-button">Aplicar novamente</button>
+                </div>
+            </article>
+        </section>
+    </div>
+
+    <script src="../_shared/student-access-config.js"></script>
+    <script src="../_shared/simulation-enhancer.js"></script>
+    <script src="questions.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
